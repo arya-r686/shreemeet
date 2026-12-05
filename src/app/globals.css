@@ -219,6 +219,70 @@ body {
   border-color: rgba(201, 169, 110, 0.95) !important;
 }
 
+/* Exclusive Products Center Division Shimmering Gold & Sparkle Effect */
+@keyframes goldShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  45% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(18deg);
+  }
+}
+
+.exclusive-division-card {
+  border: 1.5px solid #D4AF37 !important;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.14);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.exclusive-division-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 215, 127, 0.24) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 6;
+  animation: goldShimmerSweep 4.5s ease-in-out infinite;
+}
+
+.exclusive-division-card:hover {
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.26);
+}
+
+.exclusive-division-card:hover::after {
+  animation: goldShimmerSweep 1.3s ease-in-out 1;
+}
+
+.exclusive-sparkle-glint {
+  animation: sparklePulse 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tilt-card,
   .slab-specular {
@@ -231,12 +295,6 @@ body {
   body {
     max-width: 100vw;
     overflow-x: hidden;
-  }
-
-  /* Stack multi-column grids into a single vertical column on mobile */
-  main .grid,
-  section .grid {
-    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   /* Clean typography scaling for 360px–430px phone screens */

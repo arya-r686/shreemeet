@@ -1,0 +1,125 @@
+"use client";
+
+import { useRef } from "react";
+import { useRouter } from "next/navigation";
+import gsap from "gsap";
+import { ShowroomWalkthrough } from "./ShowroomWalkthrough";
+import { ExclusiveSeriesShowcase } from "./ExclusiveSeriesShowcase";
+
+export function LandingExperience() {
+  const router = useRouter();
+  const curtainRef = useRef<HTMLDivElement | null>(null);
+  const navigatingRef = useRef(false);
+
+  const handleNavigateStorefront = (categorySlug?: string) => {
+    if (navigatingRef.current) return;
+    navigatingRef.current = true;
+
+    const target = categorySlug
+      ? `/storefront?category=${encodeURIComponent(categorySlug)}`
+      : "/storefront";
+
+    if (curtainRef.current) {
+      gsap.to(curtainRef.current, {
+        opacity: 1,
+        duration: 0.4,
+        ease: "power2.inOut",
+        onComplete: () => {
+          window.scrollTo(0, 0);
+          router.push(target);
+        },
+      });
+    } else {
+      window.scrollTo(0, 0);
+      router.push(target);
+    }
+  };
+
+  return (
+    <div className="bg-black text-white w-full overflow-x-hidden">
+      {/* Stage 1: Architectural Walkthrough (pinned, unpins at 100%) */}
+      <ShowroomWalkthrough />
+
+      {/* Stage 2: Exclusive Stone Carved & Handcrafted Series Showcase */}
+      <ExclusiveSeriesShowcase />
+
+      {/* Stage 3: End-of-Page Storefront Transition Band */}
+      <section
+        aria-label="Stage 3: Go to Storefront"
+        className="min-h-[45vh] bg-[#0A0A0A] border-t border-white/15 flex items-center justify-center px-5 sm:px-8 py-16 text-center"
+      >
+        <div className="max-w-2xl mx-auto flex flex-col items-center gap-5">
+          <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#E5DEC9]">
+            SHREEMEET ENTERPRISES • MAHI MEET NX
+          </span>
+          <h2 className="font-headline text-3xl sm:text-5xl text-[#F5F2EB] leading-tight">
+            Explore Our Complete Retail &amp; Wholesale Storefront
+          </h2>
+          <p className="font-body text-sm sm:text-base text-[#F5F2EB]/75 max-w-xl">
+            Browse all five tile &amp; bathware divisions, authorised
+            international brands, and showroom directions.
+          </p>
+          <button
+            type="button"
+            onClick={() => handleNavigateStorefront()}
+            className="mt-2 border border-white bg-white text-black px-8 py-4 font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase hover:bg-black hover:text-white transition-colors cursor-pointer"
+          >
+            GO TO STOREFRONT →
+          </button>
+
+          {/* Compact Side-by-Side Showroom Locations */}
+          <div className="mt-8 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+            <div className="border border-white/20 bg-black/50 p-4 flex flex-col justify-between gap-3">
+              <div className="flex flex-col gap-2">
+                <img
+                  src="/images/logos/shreemeet-logo.png"
+                  alt="Shreemeet Enterprises"
+                  className="h-9 w-fit object-contain rounded-sm"
+                />
+                <p className="font-body text-xs text-[#F5F2EB]/80 leading-relaxed">
+                  A1-90/3 &amp; 4, Sector 21, Turbhe, Navi Mumbai – 400705
+                </p>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Shreemeet+Enterprises+Turbhe+Navi+Mumbai+400705"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit border border-white/50 px-3.5 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#F5F2EB] hover:bg-white hover:text-black transition-colors"
+              >
+                Open in Google Maps →
+              </a>
+            </div>
+
+            <div className="border border-white/20 bg-black/50 p-4 flex flex-col justify-between gap-3">
+              <div className="flex flex-col gap-2">
+                <img
+                  src="/images/logos/mahimeet-logo.png"
+                  alt="Mahi Meet NX Showroom"
+                  className="h-9 w-fit object-contain rounded-sm"
+                />
+                <p className="font-body text-xs text-[#F5F2EB]/80 leading-relaxed">
+                  Boisar, Saravali, Maharashtra – 401501
+                </p>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=QQF3%2B6G+Boisar+Maharashtra"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit border border-white/50 px-3.5 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#F5F2EB] hover:bg-white hover:text-black transition-colors"
+              >
+                Open in Google Maps →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 400ms Architectural Transition Curtain */}
+      <div
+        ref={curtainRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-50 bg-black opacity-0"
+      />
+    </div>
+  );
+}

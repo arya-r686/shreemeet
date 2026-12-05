@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import type {
   Product,
   QuoteItemInput,
@@ -9,7 +10,6 @@ import type {
 import { BrandsSection } from "./BrandsSection";
 import { GlimpsesHoverStage } from "./GlimpsesHoverStage";
 import { QuoteDrawer } from "./QuoteDrawer";
-import { VisitModal } from "./VisitModal";
 
 interface CatalogExperienceProps {
   initialProducts: Product[];
@@ -19,9 +19,9 @@ interface CatalogExperienceProps {
 type CategorySlug =
   | "tiles"
   | "sanitaryware-bath-fittings"
-  | "handmade-products"
-  | "bathroom-accessories"
-  | "natural-stone-mosaics"
+  | "exclusive-products"
+  | "adhesives-protection-sheets"
+  | "paints-emulsions"
   | "uncategorised";
 
 interface SubcategoryMeta {
@@ -50,36 +50,39 @@ const DEFAULT_CATEGORIES: MainCategoryMeta[] = [
     slug: "tiles",
     name: "Tiles",
     description: "Porcelain Slabs, GVT, Moroccan & Designer Floor/Wall Tiles",
-    backdropUrl:
-      "https://lh3.googleusercontent.com/aida/ALJJyrCIXdlCjdxfVy1SvUeu-9Cu8ny_EBqI0Fncu5uUpuBSSS21DxFGbvxlbuTZFGjwY0xK1vOTgGtUtSOP8Ehk4PeOo4w6CalpiepDjgJCGWo3QjdIJwVtkOD9deFaMGyUIX3fHSpO-mTY1YY-iDvz0XNJc04w8vZByp1WK2uQMiT3LaLpWUgy_5BBGMwPxE5UXCKxCa-YnB3zPNlvCr8ueRAuevRcq6HCytfVq6gSclr6wkv3cw0_ny3VPCPCXw",
+    backdropUrl: "/images/covers/tiles-cover.jpg",
     count: 0,
     brands: [],
     subcategories: [
       { id: "sub-porcelain-slabs", slug: "porcelain-slabs", name: "Porcelain Slabs", description: "", count: 0, brands: [] },
       { id: "sub-floor-wall-tiles", slug: "floor-wall-tiles", name: "Floor & Wall Tiles", description: "", count: 0, brands: [] },
       { id: "sub-designer-tiles", slug: "designer-moroccan-tiles", name: "Designer & Moroccan Tiles", description: "", count: 0, brands: [] },
-      { id: "sub-tile-adhesives", slug: "adhesives-protection", name: "Adhesives & Floor Protection", description: "", count: 0, brands: [] },
     ],
   },
   {
     id: "cat-sanitaryware-bath",
     slug: "sanitaryware-bath-fittings",
     name: "Sanitaryware & Bath Fittings",
-    description: "Wash Basins, Wall Hung & One Piece Toilets, Mixers & Rain Showers",
-    backdropUrl:
-      "https://lh3.googleusercontent.com/aida/ALJJyrBg3hkUBxggDF9Sd8VtnBLG6euDsiEoHY56Uqjbhzd3MNc7e85DfuW-FOf7eHhVDEkhTP-Tt1VQUQc6YrBM74HAZt4nOnvXkdiDC4nQRx9uS-WyNVogBp9a77AJKE7bFwZhzvJ6YSEZko9VtJhLCB1cQHpD1JmfgEFt9joqmhJFj87kw31dhjFVyyvSn09WlZWrswrANn6-TMvYe5hXfgDQtlSSwAgX6DM85Xhj6iUcMf-F9H3-KDNZ3l1tNveYVmBd",
-    count: 0,
-    brands: [],
+    description:
+      "Wash Basins, Wall Hung & One Piece Toilets, Mixers, Rain Showers & Bathroom Accessories",
+    backdropUrl: "/images/covers/sanitaryware-cover.jpg",
+    count: 264,
+    brands: ["Avon Touch"],
     subcategories: [
       { id: "sub-sanitaryware", slug: "sanitaryware", name: "Sanitaryware", description: "", count: 0, brands: [] },
       { id: "sub-bath-fittings", slug: "bath-fittings", name: "Bath Fittings", description: "", count: 0, brands: [] },
+      { id: "sub-soap-dispensers", slug: "soap-dishes-dispensers", name: "Soap Dishes & Dispensers", description: "", count: 86, brands: ["Avon Touch"] },
+      { id: "sub-towel-racks", slug: "towel-rods-racks-rings", name: "Towel Rods, Racks & Rings", description: "", count: 64, brands: ["Avon Touch"] },
+      { id: "sub-hooks-mirrors", slug: "hooks-holders-mirrors", name: "Hooks, Holders & Mirrors", description: "", count: 95, brands: ["Avon Touch"] },
+      { id: "sub-shelves-utility", slug: "shelves-corners-utility", name: "Shelves, Corners & Utility", description: "", count: 19, brands: ["Avon Touch"] },
     ],
   },
   {
-    id: "cat-handmade",
-    slug: "handmade-products",
-    name: "Handmade Products",
-    description: "Wekarigar Terracotta Reliefs, Sculptures & Sacred Medallions",
+    id: "cat-exclusive-products",
+    slug: "exclusive-products",
+    name: "Exclusive Products",
+    description:
+      "Handmade Mosaics, Wekarigar Terracotta Reliefs, Sculptures & Natural Stone Products",
     backdropUrl: "/images/products/15-wekarigar-facade-grid-9x13.jpg",
     count: 22,
     brands: ["Wekarigar"],
@@ -87,36 +90,34 @@ const DEFAULT_CATEGORIES: MainCategoryMeta[] = [
       { id: "sub-wall-reliefs", slug: "wall-reliefs-murals", name: "Wall Reliefs & Murals", description: "", count: 11, brands: ["Wekarigar"] },
       { id: "sub-sacred-medallions", slug: "sacred-medallions", name: "Sacred Medallions", description: "", count: 2, brands: ["Wekarigar"] },
       { id: "sub-sculptures", slug: "freestanding-sculptures", name: "Freestanding Sculptures", description: "", count: 9, brands: ["Wekarigar"] },
+      { id: "sub-stone-cladding", slug: "natural-stone-cladding", name: "Natural Stone Cladding", description: "", count: 0, brands: [] },
+      { id: "sub-stone-mosaics", slug: "stone-mosaics", name: "Stone Mosaics", description: "", count: 0, brands: [] },
     ],
   },
   {
-    id: "cat-accessories",
-    slug: "bathroom-accessories",
-    name: "Bathroom Accessories",
-    description: "Soap Dishes, Towel Racks, Dispensers, Mirrors, Shelves & Hooks",
-    backdropUrl:
-      "https://nddvrplgtjtepesufmog.supabase.co/storage/v1/object/public/catalog-images/avon-touch/avon-breza-series-pvd-gold-napkin-ring-p10-2.jpg",
-    count: 265,
-    brands: ["Avon Touch"],
-    subcategories: [
-      { id: "sub-soap-dispensers", slug: "soap-dishes-dispensers", name: "Soap Dishes & Dispensers", description: "", count: 87, brands: ["Avon Touch"] },
-      { id: "sub-towel-racks", slug: "towel-rods-racks-rings", name: "Towel Rods, Racks & Rings", description: "", count: 64, brands: ["Avon Touch"] },
-      { id: "sub-hooks-mirrors", slug: "hooks-holders-mirrors", name: "Hooks, Holders & Mirrors", description: "", count: 95, brands: ["Avon Touch"] },
-      { id: "sub-shelves-utility", slug: "shelves-corners-utility", name: "Shelves, Corners & Utility", description: "", count: 19, brands: ["Avon Touch"] },
-    ],
-  },
-  {
-    id: "cat-stone-mosaics",
-    slug: "natural-stone-mosaics",
-    name: "Natural Stone & Mosaics",
-    description: "Desert Glisten, Bianco Ora, Travertine, Basalt & Wall Cladding",
-    backdropUrl:
-      "https://lh3.googleusercontent.com/aida/ALJJyrCnf15kGPte-em2BgIdrXO-Vl1XmGPYlfjnmgXlwxivEqnBcHJ_V9El6PTsDB4BWls6xS-7dxuPfyxJIcUKuTI7jcwF6QWoQc_XcK5CLMgP8Iam9-5slZ2hXCCneMrRNlmMWrVM3N7IvoYXawVviD2zsQmCrrUDiMAQyFPX1UGBhbxjsmNnkHaxapurcJUUIqn2dmhbfF54Afpppf8VQ8rKFgXa5cOcgEZzkTJDfLUNP6_k3b24kU6CnzCmLeW1GwE",
+    id: "cat-adhesives-protection",
+    slug: "adhesives-protection-sheets",
+    name: "Adhesives & Protection Sheets",
+    description:
+      "High-Bond Tile Adhesives, Epoxy Grouts, Waterproofing & Surface Protection Sheets",
+    backdropUrl: "/images/covers/stone-mosaics-cover.jpg",
     count: 0,
     brands: [],
     subcategories: [
-      { id: "sub-stone-cladding", slug: "natural-stone-cladding", name: "Natural Stone Cladding", description: "", count: 0, brands: [] },
-      { id: "sub-stone-mosaics", slug: "stone-mosaics", name: "Stone Mosaics", description: "", count: 0, brands: [] },
+      { id: "sub-waterproofing-sheets", slug: "adhesives-protection", name: "Tile Adhesives & Protection Sheets", description: "", count: 0, brands: [] },
+    ],
+  },
+  {
+    id: "cat-paints-emulsions",
+    slug: "paints-emulsions",
+    name: "Paints & Emulsions",
+    description:
+      "Architectural Interior & Exterior Emulsions, Primers, Textures & Protective Coatings",
+    backdropUrl: "/images/covers/accessories-cover.jpg",
+    count: 0,
+    brands: [],
+    subcategories: [
+      { id: "sub-interior-exterior-paints", slug: "interior-exterior-paints", name: "Interior & Exterior Emulsions", description: "", count: 0, brands: [] },
     ],
   },
 ];
@@ -139,14 +140,23 @@ export function CatalogExperience({
   const [loadingProducts, setLoadingProducts] = useState(false);
 
   const [quoteDrawerOpen, setQuoteDrawerOpen] = useState(false);
-  const [visitModalOpen, setVisitModalOpen] = useState(false);
-  const [visitShowroom, setVisitShowroom] = useState<"turbhe" | "boisar">(
-    "turbhe",
-  );
   const [quoteItems, setQuoteItems] = useState<QuoteItemInput[]>([]);
 
   // Load live category tree + counts + brands from Supabase
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get("category");
+    const allowedCats = new Set<CategorySlug>([
+      "tiles",
+      "sanitaryware-bath-fittings",
+      "exclusive-products",
+      "adhesives-protection-sheets",
+      "paints-emulsions",
+    ]);
+    if (initialCat && allowedCats.has(initialCat as CategorySlug)) {
+      setActiveCategory(initialCat as CategorySlug);
+    }
+
     fetch("/api/categories")
       .then((r) => (r.ok ? r.json() : null))
       .then(
@@ -262,6 +272,12 @@ export function CatalogExperience({
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-gutter-lg sm:gap-gutter-xl"
           >
+            <Link
+              href="/"
+              className="font-label text-label-lg text-champagne-gold hover:underline transition-colors"
+            >
+              Virtual Walkthrough
+            </Link>
             <a
               href="#catalog"
               className="font-label text-label-lg text-on-surface-dark-elevated hover:text-champagne-gold transition-colors"
@@ -302,6 +318,13 @@ export function CatalogExperience({
             aria-label="Mobile navigation"
             className="md:hidden border-t border-champagne-gold/25 bg-[#161614] px-gutter-md py-gutter-sm flex flex-col gap-1"
           >
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[48px] flex items-center px-gutter-sm rounded-md font-label text-label-lg text-champagne-gold hover:bg-white/5 transition-colors"
+            >
+              Virtual Walkthrough
+            </Link>
             <a
               href="#catalog"
               onClick={() => setMobileMenuOpen(false)}
@@ -355,40 +378,36 @@ export function CatalogExperience({
                   terracotta art, and floor protection solutions under one roof.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-gutter-md">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-gutter-md">
                   <a
                     href="#catalog"
-                    className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-secondary text-on-secondary px-gutter-xl py-gutter-md font-label transition-transform duration-150 hover:scale-[1.02] shadow-md"
+                    className="inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm rounded-full bg-secondary text-on-secondary px-3 py-2.5 sm:px-gutter-xl sm:py-gutter-md font-label transition-transform duration-150 hover:scale-[1.02] shadow-md whitespace-nowrap"
                   >
                     <span
-                      className="material-symbols-outlined text-title-md"
+                      className="material-symbols-outlined text-[18px] sm:text-title-md shrink-0"
                       aria-hidden="true"
                     >
                       grid_view
                     </span>
-                    <span className="text-label-lg font-label">
+                    <span className="text-[12px] sm:text-label-lg font-label">
                       Explore Divisions
                     </span>
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setVisitShowroom("turbhe");
-                      setVisitModalOpen(true);
-                    }}
-                    className="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-primary text-primary px-gutter-xl py-gutter-md font-label hover:bg-primary-container transition-colors cursor-pointer"
+                  <a
+                    href="#showrooms"
+                    className="inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm rounded-full border border-primary text-primary px-3 py-2.5 sm:px-gutter-xl sm:py-gutter-md font-label hover:bg-primary-container transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span
-                      className="material-symbols-outlined text-title-md"
+                      className="material-symbols-outlined text-[18px] sm:text-title-md shrink-0"
                       aria-hidden="true"
                     >
-                      storefront
+                      location_on
                     </span>
-                    <span className="text-label-lg font-label">
-                      Book Showroom Visit
+                    <span className="text-[12px] sm:text-label-lg font-label">
+                      Visit Our Showrooms
                     </span>
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -469,10 +488,11 @@ export function CatalogExperience({
               </h2>
             </div>
 
-            {/* 5 Main Category Blocks in One Line */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+            {/* 5 Symmetrical Division Cards (2 Left • 1 Center Gold • 2 Right) */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1fr_1fr_1.12fr_1fr_1fr] gap-2.5 sm:gap-gutter-md items-stretch">
               {categories.map((cat) => {
                 const isOpen = activeCategory === cat.slug;
+                const isExclusive = cat.slug === "exclusive-products";
                 return (
                   <button
                     key={cat.id}
@@ -485,10 +505,16 @@ export function CatalogExperience({
                       setPage(1);
                       setSearchQuery("");
                     }}
-                    className={`group relative h-44 min-w-0 rounded-lg overflow-hidden text-left border transition-all cursor-pointer shadow-md ${
-                      isOpen
-                        ? "border-2 border-champagne-gold ring-2 ring-champagne-gold/40"
-                        : "border-champagne-gold/50 hover:border-champagne-gold"
+                    className={`group relative h-36 sm:h-48 min-w-0 rounded-lg overflow-hidden text-left transition-all cursor-pointer shadow-md ${
+                      isExclusive
+                        ? `exclusive-division-card lg:-translate-y-1.5 ${
+                            isOpen ? "ring-2 ring-[#F5D77F]/70" : ""
+                          }`
+                        : `border ${
+                            isOpen
+                              ? "border-2 border-champagne-gold ring-2 ring-champagne-gold/40"
+                              : "border-champagne-gold/50 hover:border-champagne-gold"
+                          }`
                     }`}
                   >
                     <img
@@ -499,8 +525,54 @@ export function CatalogExperience({
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/30" />
+
+                    {/* Delicate 4-point Golden Micro-Sparkle Glints for Exclusive Products */}
+                    {isExclusive && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 z-10"
+                      >
+                        {[
+                          { top: "10%", left: "12%", delay: "0s" },
+                          { top: "14%", right: "10%", delay: "0.9s" },
+                          { top: "48%", right: "8%", delay: "1.8s" },
+                          { bottom: "18%", right: "14%", delay: "0.4s" },
+                          { top: "24%", left: "48%", delay: "2.3s" },
+                        ].map((pos, sIdx) => (
+                          <svg
+                            key={sIdx}
+                            width="11"
+                            height="11"
+                            viewBox="0 0 16 16"
+                            fill="#F5D77F"
+                            style={{
+                              top: pos.top,
+                              left: pos.left,
+                              right: pos.right,
+                              bottom: pos.bottom,
+                              animationDelay: pos.delay,
+                            }}
+                            className="exclusive-sparkle-glint absolute"
+                          >
+                            <path d="M8 0L9.6 6.4L16 8L9.6 9.6L8 16L6.4 9.6L0 8L6.4 6.4L8 0Z" />
+                          </svg>
+                        ))}
+                      </div>
+                    )}
+
                     <div className="relative z-10 h-full p-gutter-md flex flex-col justify-end gap-1">
-                      <span className="self-start rounded-full bg-black/65 border border-champagne-gold/60 px-gutter-sm py-0.5 font-mono text-[10px] text-champagne-gold">
+                      {isExclusive && (
+                        <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-[#F5D77F]">
+                          ✦ EXCLUSIVE COLLECTION
+                        </span>
+                      )}
+                      <span
+                        className={`self-start rounded-full border px-gutter-sm py-0.5 font-mono text-[10px] ${
+                          isExclusive
+                            ? "bg-[#D4AF37]/22 border-[#D4AF37]/70 text-[#F5D77F]"
+                            : "bg-black/65 border-champagne-gold/60 text-champagne-gold"
+                        }`}
+                      >
                         {cat.count > 0
                           ? `${cat.count} Products · Open`
                           : `${cat.subcategories.length} Subcategories`}
@@ -689,7 +761,7 @@ export function CatalogExperience({
                     </div>
                   ) : (
                     <>
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+                      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-gutter-lg items-stretch">
                         {products.map((product) => (
                           <article
                             key={product.id}
@@ -878,16 +950,6 @@ export function CatalogExperience({
                     >
                       Open in Google Maps
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setVisitShowroom(showroom.id);
-                        setVisitModalOpen(true);
-                      }}
-                      className="rounded-full border border-on-surface bg-white text-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-surface-container-low transition-colors cursor-pointer"
-                    >
-                      Schedule Showroom Visit
-                    </button>
                   </div>
                 </div>
 
@@ -945,16 +1007,16 @@ export function CatalogExperience({
 
         <a
           href={`https://wa.me/918779874674?text=${encodeURIComponent(
-            activeCategory === "handmade-products"
-              ? "Hello Shreemeet Enterprises! I am interested in your Handmade Products & sculptures."
-              : activeCategory === "bathroom-accessories"
-                ? "Hello Shreemeet Enterprises! I am interested in your Bathroom Accessories collection."
-                : activeCategory === "sanitaryware-bath-fittings"
-                  ? "Hello Shreemeet Enterprises! I am interested in your Sanitaryware & Bath Fittings collection."
-                  : activeCategory === "tiles"
-                    ? "Hello Shreemeet Enterprises! I need information about your Tiles collection."
-                    : activeCategory === "natural-stone-mosaics"
-                      ? "Hello Shreemeet Enterprises! I need information about your Natural Stone & Mosaics."
+            activeCategory === "exclusive-products"
+              ? "Hello Shreemeet Enterprises! I am interested in your Exclusive Products (Handmade Sculptures & Natural Stone)."
+              : activeCategory === "sanitaryware-bath-fittings"
+                ? "Hello Shreemeet Enterprises! I am interested in your Sanitaryware, Bath Fittings & Bathroom Accessories collection."
+                : activeCategory === "tiles"
+                  ? "Hello Shreemeet Enterprises! I need information about your Tiles & Porcelain Slabs collection."
+                  : activeCategory === "adhesives-protection-sheets"
+                    ? "Hello Shreemeet Enterprises! I need information about Tile Adhesives, Epoxy Grouts & Protection Sheets."
+                    : activeCategory === "paints-emulsions"
+                      ? "Hello Shreemeet Enterprises! I need information about Paints & Architectural Emulsions."
                       : "Hello Shreemeet Enterprises! I would like to discuss your collections and materials.",
           )}`}
           target="_blank"
@@ -976,12 +1038,6 @@ export function CatalogExperience({
         onUpdateQty={updateQuoteQty}
         onRemoveItem={removeQuoteItem}
         onClearItems={() => setQuoteItems([])}
-      />
-
-      <VisitModal
-        open={visitModalOpen}
-        initialShowroom={visitShowroom}
-        onClose={() => setVisitModalOpen(false)}
       />
     </>
   );

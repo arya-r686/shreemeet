@@ -48,7 +48,7 @@ export function BrandsSection() {
   return (
     <section
       id="brands"
-      className="py-gutter-xl bg-black text-on-surface-dark border-b border-champagne-gold"
+      className="py-6 sm:py-gutter-xl bg-black text-on-surface-dark border-b border-champagne-gold"
     >
       <div className="max-w-[1360px] mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-md">
         <div className="flex flex-col gap-0.5">
@@ -61,23 +61,23 @@ export function BrandsSection() {
         </div>
 
         {/* 1. OUR TILES COLLECTION SUPPLIERS */}
-        <div className="rounded-md bg-[#0E1014] border border-outline/60 p-gutter-md flex flex-col gap-gutter-sm">
-          <div className="flex items-center justify-between border-b border-outline/40 pb-gutter-xs">
-            <h3 className="font-headline text-title-md text-champagne-gold">
+        <div className="rounded-md bg-[#0E1014] border border-outline/60 p-3 sm:p-gutter-md flex flex-col gap-gutter-sm">
+          <div className="flex items-center justify-between border-b border-outline/40 pb-gutter-xs gap-2">
+            <h3 className="font-headline text-body-md sm:text-title-md text-champagne-gold">
               Our Tiles Collection Suppliers
             </h3>
-            <span className="font-mono text-mono-sm text-on-surface-dark-elevated">
+            <span className="font-mono text-[10px] sm:text-mono-sm text-on-surface-dark-elevated shrink-0">
               7 Leading Tile Brands
             </span>
           </div>
-          <div className="grid grid-cols-4 sm:grid-cols-7 gap-gutter-sm">
+          <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-gutter-sm">
             {TILE_SUPPLIERS.map((brand) => (
               <div
                 key={brand.name}
-                className="flex flex-col items-center gap-1 group"
+                className="flex flex-col items-center gap-1 group min-w-0"
               >
                 <div
-                  className={`w-full max-w-[84px] h-16 rounded-sm border border-outline/50 group-hover:border-champagne-gold transition-colors p-1.5 flex items-center justify-center ${
+                  className={`w-full max-w-[84px] h-12 sm:h-16 rounded-sm border border-outline/50 group-hover:border-champagne-gold transition-colors p-1 sm:p-1.5 flex items-center justify-center ${
                     brand.darkTile ? "bg-black" : "bg-white"
                   }`}
                 >
@@ -98,21 +98,21 @@ export function BrandsSection() {
         </div>
 
         {/* 2. SANITARY WARE AND FITTINGS SUPPLIERS */}
-        <div className="rounded-md bg-[#0E1014] border border-outline/60 p-gutter-md flex flex-col gap-gutter-sm">
-          <div className="flex items-center justify-between border-b border-outline/40 pb-gutter-xs">
-            <h3 className="font-headline text-title-md text-champagne-gold">
+        <div className="rounded-md bg-[#0E1014] border border-outline/60 p-3 sm:p-gutter-md flex flex-col gap-gutter-sm">
+          <div className="flex items-center justify-between border-b border-outline/40 pb-gutter-xs gap-2">
+            <h3 className="font-headline text-body-md sm:text-title-md text-champagne-gold">
               Sanitary Ware and Fittings Suppliers
             </h3>
-            <span className="font-mono text-mono-sm text-on-surface-dark-elevated">
+            <span className="font-mono text-[10px] sm:text-mono-sm text-on-surface-dark-elevated shrink-0">
               16 Authorised Brands
             </span>
           </div>
-          <div className="grid grid-cols-4 sm:grid-cols-8 gap-gutter-xs">
+          <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5 sm:gap-gutter-xs">
             {SANITARY_SUPPLIERS.map((brand) => (
               <div
                 key={brand.name}
                 title={brand.name}
-                className={`h-14 rounded-sm border border-outline/50 hover:border-champagne-gold transition-colors p-1.5 flex items-center justify-center ${
+                className={`h-11 sm:h-14 rounded-sm border border-outline/50 hover:border-champagne-gold transition-colors p-1 sm:p-1.5 flex items-center justify-center ${
                   brand.darkTile ? "bg-black" : "bg-white"
                 }`}
               >
@@ -167,12 +167,12 @@ export function BrandsSection() {
                 Instant &amp; Storage Heaters
               </span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-gutter-xs">
               {WATER_GEYSER_SUPPLIERS.map((brand) => (
                 <div
                   key={brand.name}
                   title={brand.name}
-                  className="h-14 rounded-sm bg-white border border-outline/50 hover:border-champagne-gold transition-colors p-1.5 flex items-center justify-center"
+                  className="h-11 sm:h-14 rounded-sm bg-white border border-outline/50 hover:border-champagne-gold transition-colors p-1 sm:p-1.5 flex items-center justify-center"
                 >
                   <img
                     src={brand.logo}
@@ -186,15 +186,15 @@ export function BrandsSection() {
         </div>
 
         {/* 4. CERTIFICATIONS (5 SIDE BY SIDE, COMPACT, NO TEXT) */}
-        <div className="rounded-md bg-[#0E1014] border border-champagne-gold/70 p-gutter-md flex flex-col gap-gutter-sm">
-          <h3 className="font-headline text-title-md text-champagne-gold">
+        <div className="rounded-md bg-[#0E1014] border border-champagne-gold/70 p-3 sm:p-gutter-md flex flex-col gap-gutter-sm">
+          <h3 className="font-headline text-body-md sm:text-title-md text-champagne-gold">
             Certifications
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm items-center">
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-gutter-sm items-center">
             {CERTIFICATES.map((cert) => (
               <div
                 key={cert.id}
-                className="h-28 rounded-sm bg-black/60 border border-outline/50 p-1 flex items-center justify-center overflow-hidden"
+                className="h-20 sm:h-28 rounded-sm bg-black/60 border border-outline/50 p-1 flex items-center justify-center overflow-hidden"
               >
                 <img
                   src={cert.src}

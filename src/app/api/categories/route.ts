@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ensureFiveDivisionsMigrated } from "@/lib/migrate-divisions";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import {
   createErrorRef,
@@ -13,6 +14,7 @@ export async function GET(request: NextRequest) {
   if (limited) return limited;
 
   try {
+    await ensureFiveDivisionsMigrated();
     const supabase = getSupabasePublic();
 
     const [{ data: categories, error: catErr }, { data: products, error: prodErr }] =

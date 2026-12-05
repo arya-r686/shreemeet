@@ -9,7 +9,7 @@ export default function PrivacyPolicyPage() {
             Shreemeet Enterprises &amp; Mahi Meet NX
           </span>
           <Link
-            href="/"
+            href="/storefront"
             className="text-body-sm font-label underline underline-offset-4 hover:text-primary"
           >
             Back to Catalog

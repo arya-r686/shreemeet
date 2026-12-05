@@ -115,7 +115,7 @@ export default function QuotesDeskPage() {
               </>
             )}
             <Link
-              href="/"
+              href="/storefront"
               className="rounded-full bg-secondary text-on-secondary px-gutter-md py-gutter-xs font-label text-label-sm"
             >
               ← Back to Catalog

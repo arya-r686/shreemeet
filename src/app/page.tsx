@@ -1,8 +1,5 @@
-import { PRODUCTS, SHOWROOMS } from "@/data/catalog";
-import { CatalogExperience } from "@/components/CatalogExperience";
+import { LandingExperience } from "@/components/LandingExperience";
 
 export default function HomePage() {
-  return (
-    <CatalogExperience initialProducts={PRODUCTS} showrooms={SHOWROOMS} />
-  );
+  return <LandingExperience />;
 }

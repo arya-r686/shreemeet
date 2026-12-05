@@ -90,17 +90,18 @@ export function categoriseProduct(
     }
   }
 
-  // 1. Handmade Products
+  // 1. Exclusive Products (Handmade, Wekarigar, Terracotta & Natural Stone/Mosaics)
   if (
     /\b(wekarigar|terracotta|medallion|sculpture|mural|relief|bust|thinker|harmony duo|solitude|serene gaze|indus.*seal|royal darbar|tribal grace|sai baba|bal krishna|radha krishna|buddha|shiva medallion)\b/.test(
       hay,
     ) ||
-    input.division === "handcrafted"
+    input.division === "handcrafted" ||
+    input.division === "exclusive-products"
   ) {
     if (/\bmedallion\b/.test(hay) || input.department === "medallions") {
       return {
-        mainCategory: "handmade-products",
-        categoryId: "cat-handmade",
+        mainCategory: "exclusive-products",
+        categoryId: "cat-exclusive-products",
         subcategory: "sacred-medallions",
         subcategoryId: "sub-sacred-medallions",
         productType: "Circular Medallions",
@@ -116,8 +117,8 @@ export function categoriseProduct(
       input.department === "sculptures"
     ) {
       return {
-        mainCategory: "handmade-products",
-        categoryId: "cat-handmade",
+        mainCategory: "exclusive-products",
+        categoryId: "cat-exclusive-products",
         subcategory: "freestanding-sculptures",
         subcategoryId: "sub-sculptures",
         productType: /\bbust|thinker\b/.test(hay)
@@ -129,8 +130,8 @@ export function categoriseProduct(
       };
     }
     return {
-      mainCategory: "handmade-products",
-      categoryId: "cat-handmade",
+      mainCategory: "exclusive-products",
+      categoryId: "cat-exclusive-products",
       subcategory: "wall-reliefs-murals",
       subcategoryId: "sub-wall-reliefs",
       productType: /\b(facade|grid|lobby)\b/.test(hay)
@@ -144,7 +145,7 @@ export function categoriseProduct(
     };
   }
 
-  // 2. Bathroom Accessories
+  // 2. Bathroom Accessories (merged inside Sanitaryware & Bath Fittings)
   if (
     /\b(soap dish|soap dispenser|l\.?s\.?d|napkin ring|towel rod|towel rack|folding rack|folding rod|tumbler holder|paper holder|tissue|robe hook|rob hook|khutti|shaving mirror|grab bar|hand dryer|glass shelf|glass corner|glass self|ss304|avon touch|bath-accessories)\b/.test(
       hay,
@@ -159,8 +160,8 @@ export function categoriseProduct(
             ? "Double Soap Dish"
             : "Brass Soap Dish";
       return {
-        mainCategory: "bathroom-accessories",
-        categoryId: "cat-accessories",
+        mainCategory: "sanitaryware-bath-fittings",
+        categoryId: "cat-sanitaryware-bath",
         subcategory: "soap-dishes-dispensers",
         subcategoryId: "sub-soap-dispensers",
         productType,
@@ -178,8 +179,8 @@ export function categoriseProduct(
             ? "Folding Rack"
             : "Napkin Ring";
       return {
-        mainCategory: "bathroom-accessories",
-        categoryId: "cat-accessories",
+        mainCategory: "sanitaryware-bath-fittings",
+        categoryId: "cat-sanitaryware-bath",
         subcategory: "towel-rods-racks-rings",
         subcategoryId: "sub-towel-racks",
         productType,
@@ -203,8 +204,8 @@ export function categoriseProduct(
               ? "Tissue Paper Holder"
               : "Tumbler Holder";
       return {
-        mainCategory: "bathroom-accessories",
-        categoryId: "cat-accessories",
+        mainCategory: "sanitaryware-bath-fittings",
+        categoryId: "cat-sanitaryware-bath",
         subcategory: "hooks-holders-mirrors",
         subcategoryId: "sub-hooks-mirrors",
         productType,
@@ -221,8 +222,8 @@ export function categoriseProduct(
           ? "SS304 Shelf & Corner"
           : "Glass Shelf & Corner";
     return {
-      mainCategory: "bathroom-accessories",
-      categoryId: "cat-accessories",
+      mainCategory: "sanitaryware-bath-fittings",
+      categoryId: "cat-sanitaryware-bath",
       subcategory: "shelves-corners-utility",
       subcategoryId: "sub-shelves-utility",
       productType,
@@ -282,7 +283,7 @@ export function categoriseProduct(
     };
   }
 
-  // 4. Natural Stone & Mosaics
+  // 4. Natural Stone & Mosaics (merged inside Exclusive Products)
   if (
     /\b(natural stone|desert glisten|bianco ora|travertine|basalt|cladding|stone veneer|mosaic|cobble|granite|quartz|italian marble)\b/.test(
       hay,
@@ -290,8 +291,8 @@ export function categoriseProduct(
   ) {
     const isMosaic = /\bmosaic\b/.test(hay);
     return {
-      mainCategory: "natural-stone-mosaics",
-      categoryId: "cat-stone-mosaics",
+      mainCategory: "exclusive-products",
+      categoryId: "cat-exclusive-products",
       subcategory: isMosaic ? "stone-mosaics" : "natural-stone-cladding",
       subcategoryId: isMosaic ? "sub-stone-mosaics" : "sub-stone-cladding",
       productType: isMosaic ? "Stone Mosaics" : "Natural Stone Cladding",
@@ -301,26 +302,52 @@ export function categoriseProduct(
     };
   }
 
-  // 5. Tiles (including Slabs, Designer Tiles, Adhesives & Protection)
+  // 5. Adhesives & Protection Sheets
   if (
-    /\b(porcelain slab|statuario|gvt|pgvt|vitrified|floor tile|wall tile|moroccan|wooden plank|paver|tile|adhesive|epoxy|grout|bubble guard|roff|tenax|awic|laticrete)\b/.test(
+    /\b(adhesive|epoxy|grout|waterproof|bubble guard|roff|tenax|awic|laticrete|protection sheet)\b/.test(
       hay,
     )
   ) {
-    if (/\b(adhesive|epoxy|grout|bubble guard|roff|tenax|awic|laticrete|protection)\b/.test(hay)) {
-      return {
-        mainCategory: "tiles",
-        categoryId: "cat-tiles",
-        subcategory: "adhesives-protection",
-        subcategoryId: "sub-tile-adhesives",
-        productType: /\bbubble guard|protection\b/.test(hay)
-          ? "Floor Protection Sheets"
-          : "Tile Adhesives & Epoxy",
-        brandName,
-        brandSlug,
-        confident: true,
-      };
-    }
+    return {
+      mainCategory: "adhesives-protection-sheets",
+      categoryId: "cat-adhesives-protection",
+      subcategory: "adhesives-protection",
+      subcategoryId: "sub-waterproofing-sheets",
+      productType: /\bbubble guard|protection\b/.test(hay)
+        ? "Floor Protection Sheets"
+        : "Tile Adhesives & Epoxy",
+      brandName,
+      brandSlug,
+      confident: true,
+    };
+  }
+
+  // 6. Paints & Emulsions
+  if (
+    /\b(paint|emulsion|primer|putty|distemper|enamel|interior coating|exterior coating|texture paint)\b/.test(
+      hay,
+    )
+  ) {
+    return {
+      mainCategory: "paints-emulsions",
+      categoryId: "cat-paints-emulsions",
+      subcategory: "interior-exterior-paints",
+      subcategoryId: "sub-interior-exterior-paints",
+      productType: /\bprimer|putty\b/.test(hay)
+        ? "Primers & Wall Putty"
+        : "Interior & Exterior Emulsions",
+      brandName,
+      brandSlug,
+      confident: true,
+    };
+  }
+
+  // 7. Tiles (Slabs, Designer & Floor/Wall Tiles)
+  if (
+    /\b(porcelain slab|statuario|gvt|pgvt|vitrified|floor tile|wall tile|moroccan|wooden plank|paver|tile)\b/.test(
+      hay,
+    )
+  ) {
     if (/\b(slab|3000|2600|2400)\b/.test(hay)) {
       return {
         mainCategory: "tiles",

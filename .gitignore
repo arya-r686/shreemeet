@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# walkthrough media assets
+public/walkthrough-frames/
+public/walkthrough-frames/**/*.png
+*.webp
+*.mp4
+*.zip
