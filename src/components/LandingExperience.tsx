@@ -114,6 +114,27 @@ export function LandingExperience() {
         </div>
       </section>
 
+      {/* Floating Quick-Access "GO TO STORE" Button */}
+      <button
+        type="button"
+        onClick={() => handleNavigateStorefront()}
+        aria-label="Go to Storefront"
+        className="group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 overflow-hidden rounded-full border border-[#E5DEC9]/40 bg-black/75 backdrop-blur-md px-5 py-3 sm:px-6 sm:py-3.5 text-[#F5F2EB] shadow-[0_8px_32px_rgba(0,0,0,0.65)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#E5DEC9] hover:bg-black/90 hover:shadow-[0_12px_36px_rgba(229,222,201,0.18)] active:translate-y-0 cursor-pointer"
+      >
+        {/* Subtle ambient shimmer sweep */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#E5DEC9]/15 to-transparent transition-transform duration-1000 ease-in-out group-hover:translate-x-full"
+        />
+        <span className="relative flex items-center gap-2.5 font-mono text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E5DEC9] animate-pulse" />
+          <span>GO TO STORE</span>
+          <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1">
+            →
+          </span>
+        </span>
+      </button>
+
       {/* 400ms Architectural Transition Curtain */}
       <div
         ref={curtainRef}
