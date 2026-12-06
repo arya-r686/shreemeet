@@ -30,7 +30,7 @@ const CANONICAL_DIVISIONS = [
     parent_id: null,
     description:
       "Handmade Mosaics, Wekarigar Terracotta Reliefs, Sculptures & Natural Stone Products",
-    backdrop_url: "/images/products/15-wekarigar-facade-grid-9x13.jpg",
+    backdrop_url: "/images/covers/exclusive-products-cover.jpg",
     sort_order: 3,
   },
   {
@@ -93,11 +93,18 @@ async function runMigration(): Promise<void> {
 
   const { data: existing } = await supabase
     .from("categories")
-    .select("slug")
+    .select("slug, backdrop_url")
     .is("parent_id", null);
 
   const slugs = new Set((existing ?? []).map((r) => r.slug as string));
+  const exclusiveRow = (existing ?? []).find(
+    (r) => r.slug === "exclusive-products",
+  );
+  const needsCoverSync =
+    exclusiveRow?.backdrop_url !== "/images/covers/exclusive-products-cover.jpg";
+
   const needsMigration =
+    needsCoverSync ||
     !slugs.has("exclusive-products") ||
     !slugs.has("adhesives-protection-sheets") ||
     !slugs.has("paints-emulsions") ||

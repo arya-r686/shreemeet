@@ -83,7 +83,7 @@ const DEFAULT_CATEGORIES: MainCategoryMeta[] = [
     name: "Exclusive Products",
     description:
       "Handmade Mosaics, Wekarigar Terracotta Reliefs, Sculptures & Natural Stone Products",
-    backdropUrl: "/images/products/15-wekarigar-facade-grid-9x13.jpg",
+    backdropUrl: "/images/covers/exclusive-products-cover.jpg",
     count: 22,
     brands: ["Wekarigar"],
     subcategories: [

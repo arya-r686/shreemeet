@@ -51,7 +51,7 @@ const CANONICAL_DIVISIONS = [
     parent_id: null,
     description:
       "Handmade Mosaics, Wekarigar Terracotta Reliefs, Sculptures & Natural Stone Products",
-    backdrop_url: "/images/products/15-wekarigar-facade-grid-9x13.jpg",
+    backdrop_url: "/images/covers/exclusive-products-cover.jpg",
     sort_order: 3,
   },
   {
