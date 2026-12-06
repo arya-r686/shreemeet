@@ -589,31 +589,9 @@ export function CatalogExperience({
               })}
             </div>
 
-            {uncategorisedMeta && uncategorisedMeta.count > 0 && (
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory("uncategorised");
-                    setActiveSubcategory("all");
-                    setActiveBrand("all");
-                    setProducts([]);
-                    setPage(1);
-                    setSearchQuery("");
-                  }}
-                  className="rounded-full border border-warning/60 bg-warning/10 px-gutter-md py-gutter-xs font-mono text-mono-sm text-warning cursor-pointer hover:bg-warning/20"
-                >
-                  Review Uncategorised ({uncategorisedMeta.count})
-                </button>
-              </div>
-            )}
-
             {/* Expanded Category -> Subcategories -> Brands -> Products */}
             {activeCategory && (() => {
-              const currentCat =
-                activeCategory === "uncategorised"
-                  ? uncategorisedMeta
-                  : categories.find((c) => c.slug === activeCategory);
+              const currentCat = categories.find((c) => c.slug === activeCategory);
               const currentSub =
                 activeSubcategory === "all"
                   ? null

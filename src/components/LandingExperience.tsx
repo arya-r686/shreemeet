@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ShowroomWalkthrough } from "./ShowroomWalkthrough";
@@ -10,6 +10,21 @@ export function LandingExperience() {
   const router = useRouter();
   const curtainRef = useRef<HTMLDivElement | null>(null);
   const navigatingRef = useRef(false);
+  const [showFloatingCta, setShowFloatingCta] = useState(true);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const targetEl = document.getElementById("exclusive-collection");
+      if (!targetEl) return;
+      const rect = targetEl.getBoundingClientRect();
+      // Hide once the exclusive collection section reaches the viewport
+      setShowFloatingCta(rect.top > window.innerHeight * 0.6);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleNavigateStorefront = (categorySlug?: string) => {
     if (navigatingRef.current) return;
@@ -41,7 +56,9 @@ export function LandingExperience() {
       <ShowroomWalkthrough />
 
       {/* Stage 2: Exclusive Stone Carved & Handcrafted Series Showcase */}
-      <ExclusiveSeriesShowcase />
+      <div id="exclusive-collection">
+        <ExclusiveSeriesShowcase />
+      </div>
 
       {/* Stage 3: End-of-Page Storefront Transition Band */}
       <section
@@ -114,12 +131,37 @@ export function LandingExperience() {
         </div>
       </section>
 
-      {/* Floating Quick-Access "GO TO STORE" Button */}
+      {/* Floating Quick-Access "EXCLUSIVE COLLECTION" Button */}
       <button
         type="button"
-        onClick={() => handleNavigateStorefront()}
-        aria-label="Go to Storefront"
-        className="group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 overflow-hidden rounded-full border border-[#E5DEC9]/40 bg-black/75 backdrop-blur-md px-5 py-3 sm:px-6 sm:py-3.5 text-[#F5F2EB] shadow-[0_8px_32px_rgba(0,0,0,0.65)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#E5DEC9] hover:bg-black/90 hover:shadow-[0_12px_36px_rgba(229,222,201,0.18)] active:translate-y-0 cursor-pointer"
+        onClick={() => {
+          const targetEl = document.getElementById("exclusive-collection");
+          if (!targetEl) return;
+
+          if (curtainRef.current) {
+            gsap.to(curtainRef.current, {
+              opacity: 1,
+              duration: 0.3,
+              ease: "power2.inOut",
+              onComplete: () => {
+                targetEl.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+                gsap.to(curtainRef.current, {
+                  opacity: 0,
+                  duration: 0.35,
+                  ease: "power2.out",
+                });
+              },
+            });
+          } else {
+            targetEl.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+          }
+        }}
+        aria-label="Scroll to Exclusive Collection"
+        className={`group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 overflow-hidden rounded-full border border-[#E5DEC9]/40 bg-black/75 backdrop-blur-md px-5 py-3 sm:px-6 sm:py-3.5 text-[#F5F2EB] shadow-[0_8px_32px_rgba(0,0,0,0.65)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#E5DEC9] hover:bg-black/90 hover:shadow-[0_12px_36px_rgba(229,222,201,0.18)] active:translate-y-0 cursor-pointer ${
+          showFloatingCta
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-2 pointer-events-none"
+        }`}
       >
         {/* Subtle ambient shimmer sweep */}
         <span
@@ -128,9 +170,9 @@ export function LandingExperience() {
         />
         <span className="relative flex items-center gap-2.5 font-mono text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase">
           <span className="h-1.5 w-1.5 rounded-full bg-[#E5DEC9] animate-pulse" />
-          <span>GO TO STORE</span>
-          <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1">
-            →
+          <span>EXCLUSIVE COLLECTION</span>
+          <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-y-0.5">
+            ↓
           </span>
         </span>
       </button>
