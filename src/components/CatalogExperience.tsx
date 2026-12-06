@@ -114,10 +114,15 @@ const DEFAULT_CATEGORIES: MainCategoryMeta[] = [
     description:
       "Architectural Interior & Exterior Emulsions, Primers, Textures & Protective Coatings",
     backdropUrl: "/images/covers/accessories-cover.jpg",
-    count: 0,
-    brands: [],
+    count: 26,
+    brands: ["Basil Paints"],
     subcategories: [
-      { id: "sub-interior-exterior-paints", slug: "interior-exterior-paints", name: "Interior & Exterior Emulsions", description: "", count: 0, brands: [] },
+      { id: "sub-interior-emulsion", slug: "interior-emulsion", name: "Interior Emulsion", description: "", count: 6, brands: ["Basil Paints"] },
+      { id: "sub-exterior-emulsion", slug: "exterior-emulsion", name: "Exterior Emulsion", description: "", count: 7, brands: ["Basil Paints"] },
+      { id: "sub-primer", slug: "primer", name: "Primer", description: "", count: 7, brands: ["Basil Paints"] },
+      { id: "sub-distemper", slug: "distemper", name: "Distemper", description: "", count: 2, brands: ["Basil Paints"] },
+      { id: "sub-waterproofing", slug: "waterproofing", name: "Waterproofing", description: "", count: 1, brands: ["Basil Paints"] },
+      { id: "sub-putty", slug: "putty", name: "Putty", description: "", count: 3, brands: ["Basil Paints"] },
     ],
   },
 ];

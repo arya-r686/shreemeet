@@ -34,6 +34,7 @@ const KNOWN_BRANDS: { match: RegExp; name: string; slug: string }[] = [
   { match: /\bparryware\b/i, name: "Parryware", slug: "parryware" },
   { match: /\bastral\b/i, name: "Astral Bathware", slug: "astral-bathware" },
   { match: /\broff\b|\btenax\b/i, name: "Roff & Tenax", slug: "roff-tenax" },
+  { match: /\bbasil\s*paints?\b/i, name: "Basil Paints", slug: "basil-paints" },
 ];
 
 function slugify(str: string): string {
@@ -302,8 +303,10 @@ export function categoriseProduct(
     };
   }
 
-  // 5. Adhesives & Protection Sheets
+  // 5. Adhesives & Protection Sheets (skip if explicitly Basil Paints / Paints & Emulsions)
   if (
+    brandSlug !== "basil-paints" &&
+    !/\bpaints-emulsions\b/.test(hay) &&
     /\b(adhesive|epoxy|grout|waterproof|bubble guard|roff|tenax|awic|laticrete|protection sheet)\b/.test(
       hay,
     )
@@ -324,18 +327,89 @@ export function categoriseProduct(
 
   // 6. Paints & Emulsions
   if (
-    /\b(paint|emulsion|primer|putty|distemper|enamel|interior coating|exterior coating|texture paint)\b/.test(
+    brandSlug === "basil-paints" ||
+    /\b(paint|emulsion|primer|putty|distemper|enamel|interior coating|exterior coating|texture paint|waterproofing)\b/.test(
       hay,
     )
   ) {
+    if (/\bprimer\b/.test(hay)) {
+      return {
+        mainCategory: "paints-emulsions",
+        categoryId: "cat-paints-emulsions",
+        subcategory: "primer",
+        subcategoryId: "sub-primer",
+        productType: "Primer",
+        brandName,
+        brandSlug,
+        confident: true,
+      };
+    }
+    if (/\bputty\b/.test(hay)) {
+      return {
+        mainCategory: "paints-emulsions",
+        categoryId: "cat-paints-emulsions",
+        subcategory: "putty",
+        subcategoryId: "sub-putty",
+        productType: "Putty",
+        brandName,
+        brandSlug,
+        confident: true,
+      };
+    }
+    if (/\bdistemper\b/.test(hay)) {
+      return {
+        mainCategory: "paints-emulsions",
+        categoryId: "cat-paints-emulsions",
+        subcategory: "distemper",
+        subcategoryId: "sub-distemper",
+        productType: "Distemper",
+        brandName,
+        brandSlug,
+        confident: true,
+      };
+    }
+    if (/\bwaterproof|damp\s*protect\b/.test(hay)) {
+      return {
+        mainCategory: "paints-emulsions",
+        categoryId: "cat-paints-emulsions",
+        subcategory: "waterproofing",
+        subcategoryId: "sub-waterproofing",
+        productType: "Waterproofing",
+        brandName,
+        brandSlug,
+        confident: true,
+      };
+    }
+    if (/\bexterior\b/.test(hay)) {
+      return {
+        mainCategory: "paints-emulsions",
+        categoryId: "cat-paints-emulsions",
+        subcategory: "exterior-emulsion",
+        subcategoryId: "sub-exterior-emulsion",
+        productType: "Exterior Emulsion",
+        brandName,
+        brandSlug,
+        confident: true,
+      };
+    }
+    if (/\binterior\b/.test(hay)) {
+      return {
+        mainCategory: "paints-emulsions",
+        categoryId: "cat-paints-emulsions",
+        subcategory: "interior-emulsion",
+        subcategoryId: "sub-interior-emulsion",
+        productType: "Interior Emulsion",
+        brandName,
+        brandSlug,
+        confident: true,
+      };
+    }
     return {
       mainCategory: "paints-emulsions",
       categoryId: "cat-paints-emulsions",
       subcategory: "interior-exterior-paints",
       subcategoryId: "sub-interior-exterior-paints",
-      productType: /\bprimer|putty\b/.test(hay)
-        ? "Primers & Wall Putty"
-        : "Interior & Exterior Emulsions",
+      productType: "Interior & Exterior Emulsions",
       brandName,
       brandSlug,
       confident: true,
